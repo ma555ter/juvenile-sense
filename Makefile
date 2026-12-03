@@ -3,7 +3,7 @@ LD = ld
 ASMFLAGS = -f elf64 -g -F dwarf
 TARGET = juvenile_sense
 
-SRCS = src/main.asm src/fractal_504.asm src/logger.asm
+SRCS = src/main.asm src/fractal_504.asm src/avx2_batch.asm src/logger.asm
 OBJS = $(SRCS:.asm=.o)
 
 all: $(TARGET)
