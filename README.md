@@ -1,12 +1,8 @@
 # juvenile-sense
 
-[![Build & Verify Fractal 504 FSM](https://github.com)](https://github.com)
+[![Build & Verify Fractal 504 FSM](https://github.com/ma555ter/juvenile-sense/actions/workflows/ci.yml/badge.svg)](https://github.com/ma555ter/juvenile-sense/actions/workflows/ci.yml)
 
-> **chicken !i egg** — замкнутая фрактальная конечная машина состояний (**индекс 504**) на чистом ассемблере x86-64 (NASM), AVX2 SIMD и с формальной верификацией на Lean 4.
+> **chicken !i egg** — замкнутая фрактальная конечная машина состояний (**индекс 504**) без внешнего наблюдателя на чистом ассемблере x86-64 (NASM), AVX2 SIMD и с формальной верификацией на Lean 4.
 
-Структура репозитория включает ассемблерные ядра (`src/`), формальные теоремы в `lean/Juvenile504.lean`, а также интеграцию с экосистемой проектов `Euler-Kernel`, `OctoVec` и `FractalKlein`.
+Подробную техническую документацию и структуру репозитория можно найти на [://github.com](https://://github.com).
 
-```bash
-make run
-lean lean/Juvenile504.lean
-```
