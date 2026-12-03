@@ -29,6 +29,7 @@
 ## Сборка и верификация
 
 ```bash
-make run                  # Сборка и запуск контуров (Linux x86-64)
-lean lean/Juvenile504.lean # Проверка доказательств ядром Lean 4
+make run     # Сборка и запуск скалярного + AVX2 контуров (Linux x86-64)
+make bench   # Аппаратный замер тактов через RDTSC (1,008,000 шагов узлов)
+make verify  # Формальная проверка теорем в lean/Juvenile504.lean (Lean 4)
 ```
