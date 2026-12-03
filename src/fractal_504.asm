@@ -1,6 +1,7 @@
 ; ============================================================================
 ; juvenile-sense: Замкнутая фрактальная FSM (Индекс 504)
 ; Архитектура: 504 = 3 x 168 + 168 (Plan B) | Базис: НОК(24, 21) = 168
+; Границы: Отражающие барьеры без ветвлений с инверсией entropy_arrow
 ; ============================================================================
 
 section .data
@@ -31,8 +32,6 @@ section .text
 
 ; ----------------------------------------------------------------------------
 ; verify_invariant_24_21: аппаратная (branchless) проверка КТО для 24 и 21
-; Вход:  rdi = указатель на FractalNode
-; Выход: eax = 0 или ERR_INVARIANT_24_21 (0x04)
 ; ----------------------------------------------------------------------------
 verify_invariant_24_21:
     mov  ecx, [rdi+12]          ; mod_24
@@ -86,40 +85,51 @@ step_fractal_node:
     call verify_invariant_24_21
     mov  r8d, eax               ; r8d = аккумулятор ошибок текущего шага
 
-    ; 1. Шаг по стреле энтропии без ветвлений (+1 или -1)
-    mov  ecx, [rdi+20]
-    mov  eax, 1
-    mov  edx, -1
-    test ecx, ecx
-    cmovnz eax, edx
-
-    inc  dword [rdi+24]         ; необратимый рост энтропии
-
-    ; 2. Модуль пространства: 504 (норма) или 168 (Plan B)
+    ; 1. Определяем режим контура: 504 (норма) или 168 (Plan B)
     mov  r9d, 504
     mov  r10d, 168
     mov  edx, [rdi+32]
     or   edx, r8d
     test edx, ~STATUS_PLAN_B
-    setnz cl                    ; cl = 1, если есть ошибка (включая сбой 24/21)
+    setnz cl
     cmp  dword [rdi+28], 1
     sete ch
     or   cl, ch
-    cmovnz r9d, r10d            ; сразу переключаем модуль на 168 при сбое!
+    cmovnz r9d, r10d            ; r9d = 168 при сбое/Plan B, иначе 504
 
-    ; 3. Обновляем global_idx по модулю r9d
+    ; Если переключились в Plan B (r9d == 168), мягко проецируем global_idx в [0..167]
     mov  edx, [rdi+0]
-    add  edx, eax
+    mov  eax, [rdi+8]           ; local_168 сохраняет точные фазы 24 и 21!
+    cmp  r9d, 168
+    cmove edx, eax
 
-    mov  ecx, edx
-    add  ecx, r9d
+    ; 2. Вычисляем вектор шага по стреле энтропии (+1 или -1) без ветвлений
+    mov  ecx, [rdi+20]          ; entropy_arrow (0 = forward, 1 = backward)
+    mov  eax, 1
+    mov  esi, -1
+    test ecx, ecx
+    cmovnz eax, esi             ; eax = +1 или -1
+
+    inc  dword [rdi+24]         ; необратимый рост энтропии
+
+    ; 3. Отражающие границы контура [0 .. r9d-1] с инверсией entropy_arrow
+    add  edx, eax               ; raw_next = idx + delta
+
+    xor  ecx, ecx               ; cl = удар о нижнюю границу, ch = о верхнюю
     test edx, edx
-    cmovs edx, ecx
+    sets cl                     ; cl = 1, если raw_next < 0
+    mov  esi, 1
+    cmovs edx, esi              ; отражение от 0 в 1
 
-    xor  eax, eax
+    lea  esi, [r9d - 2]         ; точка отражения от верхней границы (502 или 166)
     cmp  edx, r9d
-    cmovge edx, eax
-    mov  [rdi+0], edx
+    setge ch                    ; ch = 1, если raw_next >= r9d
+    cmovge edx, esi             ; отражение от N-1 в N-2
+
+    or   cl, ch                 ; флаг разворота стрелы
+    movzx ecx, cl
+    xor  [rdi+20], ecx          ; инвертируем entropy_arrow без ветвлений!
+    mov  [rdi+0], edx           ; сохраняем новый global_idx
 
     ; 4. Декомпозиция: subsys_id и local_168
     mov  eax, edx
@@ -141,7 +151,7 @@ step_fractal_node:
     div  ecx
     mov  [rdi+16], edx          ; mod_21
 
-    ; 6. Перевод в контур Plan B при наличии ошибок в аккумуляторе
+    ; 6. Фиксация состояния Plan B при наличии ошибок
     mov  eax, [rdi+32]
     or   eax, r8d
     test eax, ~STATUS_PLAN_B
@@ -153,12 +163,11 @@ step_fractal_node:
     jmp  .finish
 
 .no_fallback:
-    ; Сохраняем штатный subsys_id (0..2), вычисленный на шаге 4
     mov  eax, [rdi+0]
     xor  edx, edx
     mov  ecx, 168
     div  ecx
-    mov  [rdi+4], eax
+    mov  [rdi+4], eax           ; subsys_id (0..2)
 
 .finish:
     or   [rdi+32], r8d
