@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "juvenile-sense"
+version = "0.2.0"
+description = "Closed fractal 504 FSM (x86-64 NASM + AVX2 SIMD + Lean 4 verified)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "ma555ter" }]

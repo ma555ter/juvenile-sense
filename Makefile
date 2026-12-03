@@ -42,7 +42,15 @@ bench: $(BENCH_TARGET)
 verify:
 $(LEAN) $(LEAN_SPEC)
 
+PREFIX ?= /usr/local
+
+install: \$(SHARED_LIB)
+install -d (DESTDIR)(PREFIX)/lib (DESTDIR)(PREFIX)/include (DESTDIR)(PREFIX)/lib/pkgconfig
+install -m 755 \$(SHARED_LIB) (DESTDIR)(PREFIX)/lib/
+install -m 644 include/juvenile_sense.h (DESTDIR)(PREFIX)/include/
+sed 's|@PREFIX@|\$(PREFIX)|g' juvenile_sense.pc.in > (DESTDIR)(PREFIX)/lib/pkgconfig/juvenile-sense.pc
+
 clean:
 rm -rf build $(OBJS) src/bench.o $(TARGET) $(BENCH_TARGET) juvenile_sense.log
 
-.PHONY: all run lib test-py bench verify clean
+.PHONY: all run lib test-py bench verify install clean

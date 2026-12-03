@@ -44,7 +44,9 @@ def alloc_aligned_batch() -> tuple[Batch504, ctypes.Array]:
 class JuvenileEngine:
     def __init__(self, lib_path: str | None = None):
         if lib_path is None:
-            lib_path = str(Path(__file__).resolve().parent.parent / "build" / "libjuvenile_sense.so")
+            pkg_so = Path(__file__).resolve().parent / "libjuvenile_sense.so"
+            dev_so = Path(__file__).resolve().parent.parent / "build" / "libjuvenile_sense.so"
+            lib_path = str(pkg_so if pkg_so.exists() else dev_so)
         self.lib = ctypes.CDLL(lib_path)
         self.lib.step_fractal_node.argtypes = [ctypes.POINTER(FractalNode)]
         self.lib.step_fractal_node.restype = ctypes.c_uint32

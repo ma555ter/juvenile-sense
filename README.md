@@ -37,3 +37,28 @@ make verify  # Формальная проверка теорем в lean/Juveni
 ## Лицензия
 
 Проект распространяется под лицензией MIT. Подробнее см. в файле [LICENSE](LICENSE).
+
+## Интеграция в проекты стека (`Euler-Kernel` / `OctoVec`)
+
+### 1. Подключение из Python (`pip` / `ctypes`)
+```bash
+pip install -e .   # Автоматически собирает libjuvenile_sense.so через NASM
+```
+```python
+from juvenile_sense import JuvenileEngine, alloc_aligned_batch
+
+engine = JuvenileEngine()
+batch, _buf = alloc_aligned_batch()
+engine.step_batch(batch)  # Синхронный шаг 8 систем 504 на AVX2
+```
+
+### 2. Подключение из C / C++ / Rust (`pkg-config`)
+```bash
+sudo make install  # Устанавливает libjuvenile_sense.so, juvenile_sense.h и pkg-config
+```
+```c
+#include <juvenile_sense.h>
+
+Batch504 batch = {0};
+step_batch_avx2(&batch);
+```
