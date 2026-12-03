@@ -16,6 +16,8 @@ jobs:
           [ "$(sed -n '2p' juvenile_sense.log)" = "System 504 Mask: 0x00000005" ] || exit 1
           [ "$(sed -n '3p' juvenile_sense.log)" = "System 504 Mask: 0x00000000" ] || exit 1
           [ "$(sed -n '4p' juvenile_sense.log)" = "System 504 Mask: 0x00000005" ] || exit 1
+      - name: Run RDTSC Throughput Benchmark
+        run: make bench
 
   lean4-formal-proofs:
     runs-on: ubuntu-latest
