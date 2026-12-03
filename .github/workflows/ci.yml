@@ -1,0 +1,16 @@
+name: Build & Verify Fractal 504 FSM
+on: [push, pull_request]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install NASM & Binutils
+        run: sudo apt-get update && sudo apt-get install -y nasm binutils
+      - name: Build and Run juvenile_sense
+        run: make clean && make run
+      - name: Verify Log Output & Plan B Fallback Mask
+        run: |
+          test -f juvenile_sense.log
+          [ "$(sed -n '1p' juvenile_sense.log)" = "System 504 Mask: 0x00000000" ] || exit 1
+          [ "$(sed -n '2p' juvenile_sense.log)" = "System 504 Mask: 0x00000005" ] || exit 1
