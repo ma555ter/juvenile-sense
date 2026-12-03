@@ -5,8 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install NASM & Binutils
-        run: sudo apt-get update && sudo apt-get install -y nasm binutils
+      - name: Install NASM, Binutils & Python3
+        run: sudo apt-get update && sudo apt-get install -y nasm binutils python3
       - name: Build and Run juvenile_sense (Scalar + AVX2)
         run: make clean && make run
       - name: Verify Scalar & AVX2 Lane Isolation Masks
@@ -16,6 +16,8 @@ jobs:
           [ "$(sed -n '2p' juvenile_sense.log)" = "System 504 Mask: 0x00000005" ] || exit 1
           [ "$(sed -n '3p' juvenile_sense.log)" = "System 504 Mask: 0x00000000" ] || exit 1
           [ "$(sed -n '4p' juvenile_sense.log)" = "System 504 Mask: 0x00000005" ] || exit 1
+      - name: Build Shared Library (.so) & Run Python ctypes FFI Test
+        run: make lib && make test-py
       - name: Run RDTSC Throughput Benchmark
         run: make bench
 
