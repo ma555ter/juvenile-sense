@@ -4,8 +4,8 @@ title: "juvenile-sense (chicken !i egg): Formally Verified Fractal 504 FSM in x8
 version: 1.0.0
 doi: 10.5281/zenodo.25023719
 date-released: 2026-12-09
-url: "https://https://github.com"
-repository-code: "https://https://github.com"
+url: "https://euler-kernel.com"
+repository-code: "https://github.com/ma555ter/juvenile-sense"
 license: MIT
 authors:
   - alias: "ma555ter"
