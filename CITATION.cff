@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use juvenile-sense in your research or verification work, please cite it using these metadata."
+title: "juvenile-sense (chicken !i egg): Formally Verified Fractal 504 FSM in x86-64 AVX2 Assembly and Lean 4"
+version: 1.0.0
+doi: 10.5281/zenodo.25023719
+date-released: 2026-12-09
+url: "https://https://github.com"
+repository-code: "https://github.com{repo}"
+license: MIT
+authors:
+  - alias: "ma555ter"
+    name: "Sergey Loginov"
+keywords:
+  - formal-verification
+  - lean4
+  - x86-64-assembly
+  - avx2-simd
+  - finite-state-machine
+  - fractal-504
+  - chinese-remainder-theorem
