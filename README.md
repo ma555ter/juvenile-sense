@@ -3,7 +3,7 @@
 # juvenile-sense
 
 > *«Вселенная не играет в кости. Не её масштаб.»*  
-> *Посвящается памяти моего деда, — механика с абсолютным слухом, который был моим педантичным романтиком, архивом смысла.*
+> *To the memory of my grandpa — a mechanic with absolute pitch, my pedantic romantic, an archive of meaning.*
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25023719.svg)](https://doi.org/10.5281/zenodo.25023719)
 [![Build & Verify Fractal 504 FSM](https://github.com/ma555ter/juvenile-sense/actions/workflows/ci.yml/badge.svg)](https://github.com/ma555ter/juvenile-sense/actions/workflows/ci.yml)
